@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D'Angel Boutique</title>
+  <meta name="description" content="Moda femenina contemporánea. Vístete como te lo mereces." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --grad: linear-gradient(135deg, #e91e8c, #ff6b35, #9b59b6);
+      --grad-text: linear-gradient(135deg, #e91e8c, #ff6b35, #9b59b6);
+      --bg: #faf7f2;
+      --bg2: #f0ebe1;
+      --text: #1a1a1a;
+      --text2: #555;
+      --card: #ffffff;
+      --border: #e0d8cc;
+      --accent: #e91e8c;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #12111a;
+      --bg2: #1c1b28;
+      --text: #f0ebe1;
+      --text2: #b0a89a;
+      --card: #222136;
+      --border: #333250;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== FLOATING CONTROLS ===== */
+    .controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 50px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.2s;
+      box-shadow: var(--shadow);
+      letter-spacing: 0.5px;
+    }
+    .ctrl-btn:hover { background: var(--bg2); }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo svg { width: 42px; height: 42px; }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+    }
+    /* Marca de agua */
+    .hero::before {
+      content: "D'ANGEL";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px, 18vw, 220px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.1em;
+      z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    /* SVG Logo grande */
+    .hero-logo { margin-bottom: 32px; }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 2vw, 18px);
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    .btn-ig {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--grad);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(233,30,140,0.3);
+    }
+    .btn-ig:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,30,140,0.4); }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 80px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-full {
+      max-width: 100%;
+      padding: 80px 24px;
+      background: var(--bg2);
+    }
+    .section-full-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-title span {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--grad);
+      margin: 0 auto 48px;
+      border-radius: 2px;
+    }
+
+    /* ===== NOSOTROS ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--text2);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-stat {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+    .about-visual {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .about-quote-author { font-size: 12px; color: var(--text2); letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ===== PRODUCTOS ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+    .product-img {
+      height: 260px;
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .product-info { padding: 20px; }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .product-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+    .product-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      background: var(--grad);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .product-cta:hover { opacity: 0.85; }
+
+    /* ===== PAGOS ===== */
+    .pagos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .pago-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .pago-card:hover { transform: translateY(-4px); }
+    .pago-icon { font-size: 36px; margin-bottom: 12px; }
+    .pago-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .pago-type { font-size: 12px; color: var(--text2); }
+
+    /* ===== ENVIOS ===== */
+    .envios-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .envios-icon { font-size: 72px; margin-bottom: 24px; }
+    .envios-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .envios-text { color: var(--text2); font-size: 15px; line-height: 1.8; }
+    .envios-badge {
+      display: inline-block;
+      margin-top: 24px;
+      background: var(--grad);
+      color: #fff;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* ===== POLITICAS ===== */
+    .politicas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .politica-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .politica-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .politica-text { font-size: 14px; color: var(--text2); line-height: 1.6; padding-top: 4px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      text-align: center;
+    }
+    .footer-logo { margin: 0 auto 20px; }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .footer-addr { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .footer-link:hover { transform: translateY(-2px); }
+    .footer-link.wa { background: #25D366; color: #fff; }
+    .footer-link.ig { background: var(--grad); color: #fff; }
+    .footer-copy { font-size: 12px; color: var(--text2); }
+
+    /* ===== FLOATING WA BUTTON ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .controls { top: 12px; right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTROLES FLOTANTES -->
+  <div class="controls">
+    <button class="ctrl-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a class="wa-float" href="https://wa.me/573002465416" target="_blank" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <!-- Logo SVG D'Angel -->
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e91e8c"/>
+            <stop offset="50%" style="stop-color:#ff6b35"/>
+            <stop offset="100%" style="stop-color:#9b59b6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="url(#navGrad)"/>
+        <circle cx="50" cy="50" r="42" fill="#f5f0e8"/>
+        <text x="50" y="52" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#1a1a1a">D'ANGEL</text>
+        <text x="50" y="62" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="7" letter-spacing="2" fill="#555">BOUTIQUE</text>
+      </svg>
+      <span class="nav-brand">D'Angel Boutique</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#nosotros" data-es="Nosotros" data-en="About">Nosotros</a></li>
+      <li><a href="#productos" data-es="Productos" data-en="Products">Productos</a></li>
+      <li><a href="#pagos" data-es="Pagos" data-en="Payments">Pagos</a></li>
+      <li><a href="#envios" data-es="Envíos" data-en="Shipping">Envíos</a></li>
+      <li><a href="#politicas" data-es="Políticas" data-en="Policies">Políticas</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-logo" style="display:flex;justify-content:center;">
+      <svg width="379" height="379" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Gradiente horizontal: morado izq → rosa/magenta → naranja → amarillo der -->
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   style="stop-color:#9333ea"/>
+            <stop offset="40%"  style="stop-color:#e91e8c"/>
+            <stop offset="75%"  style="stop-color:#f97316"/>
+            <stop offset="100%" style="stop-color:#fbbf24"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="url(#heroGrad)"/>
+        <circle cx="50" cy="50" r="44" fill="#ede8dc"/>
+        <!-- Alas del angel estilizadas -->
+        <path d="M28 50 C20 42, 18 34, 28 38 C24 44, 26 48, 32 50 Z" fill="#d4c9b8" opacity="0.6"/>
+        <path d="M72 50 C80 42, 82 34, 72 38 C76 44, 74 48, 68 50 Z" fill="#d4c9b8" opacity="0.6"/>
+        <text x="50" y="50" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#1a1a1a">D'ANGEL</text>
+        <text x="50" y="61" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.5" letter-spacing="2.5" fill="#555">BOUTIQUE</text>
+      </svg>
+    </div>
+
+    <h1 class="hero-tagline" data-es="Vístete como te lo mereces." data-en="Dress like you deserve it.">
+      Vístete como te lo mereces.
+    </h1>
+    <p class="hero-sub" data-es="Moda femenina contemporánea para la mujer que sabe lo que quiere." data-en="Contemporary women's fashion for the woman who knows what she wants.">
+      Moda femenina contemporánea para la mujer que sabe lo que quiere.
+    </p>
+
+    <div class="hero-btns">
+      <a class="btn-wa" href="https://wa.me/573002465416" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <span data-es="Pedir por WhatsApp" data-en="Order on WhatsApp">Pedir por WhatsApp</span>
+      </a>
+      <a class="btn-ig" href="https://www.instagram.com/dangelboutique" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span data-es="Ver catálogo" data-en="View catalog">Ver catálogo</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <h2 class="section-title"><span data-es="Nuestra Historia" data-en="Our Story">Nuestra Historia</span></h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-es="Nacimos como <strong>@blusasmariangel</strong> con un sueño: vestir a la mujer colombiana con estilo, confianza y comodidad. Hoy, evolucionamos a <strong>D'Angel Boutique</strong> para ofrecerte una experiencia de moda más completa."
+           data-en="We started as <strong>@blusasmariangel</strong> with one dream: to dress Colombian women with style, confidence, and comfort. Today, we evolved into <strong>D'Angel Boutique</strong> to offer you a more complete fashion experience.">
+          Nacimos como <strong>@blusasmariangel</strong> con un sueño: vestir a la mujer colombiana con estilo, confianza y comodidad. Hoy, evolucionamos a <strong>D'Angel Boutique</strong> para ofrecerte una experiencia de moda más completa.
+        </p>
+        <p data-es="Desde Bello, Antioquia, llevamos nuestras colecciones a toda Colombia. Outfits, corsés, blusas, conjuntos, faldas y todo lo que necesitas para brillar cada día."
+           data-en="From Bello, Antioquia, we bring our collections to all of Colombia. Outfits, corsets, tops, sets, skirts, and everything you need to shine every day.">
+          Desde Bello, Antioquia, llevamos nuestras colecciones a toda Colombia. Outfits, corsés, blusas, conjuntos, faldas y todo lo que necesitas para brillar cada día.
+        </p>
+        <div class="about-stat">
+          <div class="stat-item">
+            <div class="stat-num">171K</div>
+            <div class="stat-label" data-es="Seguidoras" data-en="Followers">Seguidoras</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3045</div>
+            <div class="stat-label" data-es="Publicaciones" data-en="Posts">Publicaciones</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">🇨🇴</div>
+            <div class="stat-label" data-es="Todo Colombia" data-en="All Colombia">Todo Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <p class="about-quote" data-es='"Queremos ofrecerte una experiencia más completa, con productos que reflejen confianza, estilo y comodidad — como tú te lo mereces."'
+           data-en='"We want to offer you a more complete experience, with products that reflect confidence, style and comfort — just as you deserve."'>
+          "Queremos ofrecerte una experiencia más completa, con productos que reflejen confianza, estilo y comodidad — como tú te lo mereces."
+        </p>
+        <div class="about-quote-author">D'Angel Boutique</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <div class="section-full" id="productos">
+    <div class="section-full-inner">
+      <h2 class="section-title"><span data-es="Nuestros Productos" data-en="Our Products">Nuestros Productos</span></h2>
+      <div class="section-divider"></div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img"><img src="outfit1.jpg.png" alt="Outfits" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="product-info">
+            <div class="product-name" data-es="Outfits Completos" data-en="Complete Outfits">Outfits Completos</div>
+            <div class="product-desc" data-es="Conjuntos listos para usar, perfectos para cualquier ocasión." data-en="Ready-to-wear sets, perfect for any occasion.">Conjuntos listos para usar, perfectos para cualquier ocasión.</div>
+            <a class="product-cta" href="https://www.instagram.com/dangelboutique" target="_blank">
+              <span data-es="Ver más" data-en="See more">Ver más</span> →
+            </a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><img src="corset1.jpg.png" alt="Corsés" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="product-info">
+            <div class="product-name" data-es="Corsés & Tops" data-en="Corsets & Tops">Corsés & Tops</div>
+            <div class="product-desc" data-es="Prendas que realzan tu figura con estilo y elegancia." data-en="Garments that enhance your figure with style and elegance.">Prendas que realzan tu figura con estilo y elegancia.</div>
+            <a class="product-cta" href="https://www.instagram.com/dangelboutique" target="_blank">
+              <span data-es="Ver más" data-en="See more">Ver más</span> →
+            </a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><img src="pantalo1.jpg.png" alt="Pantalones" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="product-info">
+            <div class="product-name" data-es="Pantalones & Faldas" data-en="Pants & Skirts">Pantalones & Faldas</div>
+            <div class="product-desc" data-es="Desde bota ancha hasta faldas tableadas, siempre en tendencia." data-en="From wide leg to pleated skirts, always on trend.">Desde bota ancha hasta faldas tableadas, siempre en tendencia.</div>
+            <a class="product-cta" href="https://www.instagram.com/dangelboutique" target="_blank">
+              <span data-es="Ver más" data-en="See more">Ver más</span> →
+            </a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><img src="casual1.jgp.png" alt="Casual" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="product-info">
+            <div class="product-name" data-es="Ropa Casual & Urbana" data-en="Casual & Urban Wear">Ropa Casual & Urbana</div>
+            <div class="product-desc" data-es="Para el día a día o eventos especiales, siempre con actitud." data-en="For everyday or special events, always with attitude.">Para el día a día o eventos especiales, siempre con actitud.</div>
+            <a class="product-cta" href="https://www.instagram.com/dangelboutique" target="_blank">
+              <span data-es="Ver más" data-en="See more">Ver más</span> →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÉTODOS DE PAGO -->
+  <section id="pagos">
+    <h2 class="section-title"><span data-es="Métodos de Pago" data-en="Payment Methods">Métodos de Pago</span></h2>
+    <div class="section-divider"></div>
+    <div class="pagos-grid">
+      <div class="pago-card">
+        <div class="pago-icon">💸</div>
+        <div class="pago-name">Efecty</div>
+        <div class="pago-type" data-es="Giro" data-en="Wire Transfer">Giro</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">🏪</div>
+        <div class="pago-name">Gana</div>
+        <div class="pago-type" data-es="Giro" data-en="Wire Transfer">Giro</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">🏦</div>
+        <div class="pago-name">Bancolombia</div>
+        <div class="pago-type" data-es="Consignación" data-en="Bank Deposit">Consignación</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">💳</div>
+        <div class="pago-name">Addi</div>
+        <div class="pago-type" data-es="Compra a cuotas" data-en="Buy in installments">Compra a cuotas</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">🩵</div>
+        <div class="pago-name">Sistecrédito</div>
+        <div class="pago-type" data-es="Crédito directo" data-en="Direct credit">Crédito directo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENVÍOS -->
+  <div class="section-full" id="envios">
+    <div class="section-full-inner">
+      <h2 class="section-title"><span data-es="Envíos" data-en="Shipping">Envíos</span></h2>
+      <div class="section-divider"></div>
+      <div class="envios-content">
+        <div class="envios-icon">🚚</div>
+        <h3 class="envios-title" data-es="Enviamos a todo Colombia" data-en="We ship all over Colombia">Enviamos a todo Colombia</h3>
+        <p class="envios-text" data-es="Recibe tu pedido en la puerta de tu casa sin importar dónde estés. Trabajamos con las mejores transportadoras para garantizar que tu ropa llegue en perfectas condiciones." data-en="Receive your order at your door no matter where you are. We work with the best carriers to ensure your clothes arrive in perfect condition.">
+          Recibe tu pedido en la puerta de tu casa sin importar dónde estés. Trabajamos con las mejores transportadoras para garantizar que tu ropa llegue en perfectas condiciones.
+        </p>
+        <a class="envios-badge" href="https://wa.me/573002465416" target="_blank" data-es="Consulta tu pedido por WhatsApp" data-en="Track your order on WhatsApp">
+          Consulta tu pedido por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLÍTICAS -->
+  <section id="politicas">
+    <h2 class="section-title"><span data-es="Políticas de Cambios" data-en="Return Policy">Políticas de Cambios</span></h2>
+    <div class="section-divider"></div>
+    <div class="politicas-list">
+      <div class="politica-item">
+        <div class="politica-num">1</div>
+        <div class="politica-text" data-es="No realizamos cambios por talla o por gusto personal." data-en="We do not accept exchanges for size or personal preference.">No realizamos cambios por talla o por gusto personal.</div>
+      </div>
+      <div class="politica-item">
+        <div class="politica-num">2</div>
+        <div class="politica-text" data-es="Si una prenda presenta un defecto de fábrica, podrás solicitar cambio o garantía dentro de los 2 días hábiles siguientes a la entrega." data-en="If a garment has a manufacturing defect, you may request an exchange or warranty within 2 business days of delivery.">Si una prenda presenta un defecto de fábrica, podrás solicitar cambio o garantía dentro de los 2 días hábiles siguientes a la entrega.</div>
+      </div>
+      <div class="politica-item">
+        <div class="politica-num">3</div>
+        <div class="politica-text" data-es="La prenda debe estar sin uso, sin lavar, con marquillas y en buen estado de higiene." data-en="The garment must be unworn, unwashed, with tags attached, and in good hygienic condition.">La prenda debe estar sin uso, sin lavar, con marquillas y en buen estado de higiene.</div>
+      </div>
+      <div class="politica-item">
+        <div class="politica-num">4</div>
+        <div class="politica-text" data-es="Pedidos especiales o bajo pedido no tienen cambio." data-en="Special or custom orders are non-exchangeable.">Pedidos especiales o bajo pedido no tienen cambio.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <svg class="footer-logo" width="60" height="60" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#e91e8c"/>
+          <stop offset="50%" style="stop-color:#ff6b35"/>
+          <stop offset="100%" style="stop-color:#9b59b6"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="url(#footGrad)"/>
+      <circle cx="50" cy="50" r="42" fill="#f5f0e8"/>
+      <text x="50" y="52" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="700" fill="#1a1a1a">D'ANGEL</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="6" letter-spacing="2.5" fill="#666">BOUTIQUE</text>
+    </svg>
+    <div class="footer-brand">D'Angel Boutique</div>
+    <div class="footer-addr">Carrera 55 # 25-20, Bello, Antioquia · 3002465416</div>
+    <div class="footer-links">
+      <a class="footer-link wa" href="https://wa.me/573002465416" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="footer-link ig" href="https://www.instagram.com/dangelboutique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @dangelboutique
+      </a>
+    </div>
+    <div class="footer-copy" data-es="© 2026 D'Angel Boutique · Todos los derechos reservados" data-en="© 2026 D'Angel Boutique · All rights reserved">
+      © 2026 D'Angel Boutique · Todos los derechos reservados
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ===== TEMA OSCURO =====
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      if (html.getAttribute('data-theme') === 'light') {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      } else {
+        html.setAttribute('data-theme', 'light');
+        btn.textContent = '🌙';
+      }
+    }
+
+    // ===== IDIOMA =====
+    function toggleLang() {
+      const html = document.documentElement;
+      const btn = document.getElementById('langBtn');
+      const current = html.getAttribute('data-lang') || 'es';
+      const next = current === 'es' ? 'en' : 'es';
+      html.setAttribute('data-lang', next);
+      btn.textContent = next === 'es' ? 'EN' : 'ES';
+
+      // Actualizar todos los elementos con data-es / data-en
+      document.querySelectorAll('[data-es]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + next);
+      });
+    }
+  </script>
+
+</body>
+</html>
